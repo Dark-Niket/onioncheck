@@ -10,8 +10,8 @@
 - [x] D1.7 grading.py: counts and percentages
 - [x] D1.8 grading.py: coin-based size (stretch)
 - [x] D1.9 Tests for grading, including zero onions
-- [ ] D1.10 Script to validate the labelled dataset
-- [ ] D1.11 Colab training notebook (YOLOv8n)
+- [x] D1.10 Script to validate the labelled dataset
+- [x] D1.11 Colab training notebook (YOLOv8n)
 - [ ] D1.12 HUMAN: collect, label, train, download best.pt
 - [ ] D1.13 Real detector with best.pt
 - [ ] D1.14 Evaluate on test set, write real numbers to docs/RESULTS.md
@@ -20,15 +20,15 @@
 ## Dev 2
 - [x] D2.1 Clone, virtual environment, install
 - [x] D2.2 FastAPI backend (src/api.py) + Dockerfile for Hugging Face Spaces
-- [ ] D2.3 Flutter app shell with image upload and camera input
-- [ ] D2.4 Draw boxes and reasons on annotated image
-- [ ] D2.5 Summary numbers, table, and lot number input
+- [x] D2.3 Flutter app shell with image upload and camera input
+- [x] D2.4 Draw boxes and reasons on annotated image
+- [x] D2.5 Summary numbers, table, and lot number input
 - [x] D2.6 report.py PDF
-- [ ] D2.7 PDF download / share button in Flutter
-- [ ] D2.8 Errors: bad file, no onions, demo mode warning
-- [ ] D2.9 Limits note and "turn onions" second photo (stretch)
+- [x] D2.7 PDF download / share button in Flutter
+- [x] D2.8 Errors: bad file, no onions, demo mode warning
+- [x] D2.9 Limits note and "turn onions" second photo (stretch)
 - [x] D2.10 Report and API tests
-- [ ] D2.11 README run steps and docs/DEMO.md (3-minute script)
+- [x] D2.11 README run steps and docs/DEMO.md (3-minute script)
 - [ ] D2.12 PR, merge, push
 
 ## Together
