@@ -1,0 +1,24 @@
+# OnionCheck configuration and grading assumptions (SIH26031)
+# Confirm official Grade A and URS definitions with a procurement source before presenting.
+
+detector:
+  model_path: models/best.pt
+  confidence_threshold: 0.25
+  classes:
+    - healthy
+    - rotten
+    - sprouted
+    - damaged
+    - coin
+
+grading:
+  grade_a_min_mm: 45.0
+  default_coin_mm: 27.0
+
+reasons:
+  healthy: "Healthy onion"
+  urs: "Undersized (< 45 mm)"
+  rotten: "Rotten / decay detected"
+  sprouted: "Sprouting detected"
+  damaged: "Physical damage / cut"
+  coin: "Reference coin"
