@@ -3,7 +3,7 @@
 ## Dev 1
 - [x] D1.1 Check tools and gh login
 - [x] D1.2 Folder skeleton, .gitignore, requirements.txt
-- [ ] D1.3 git init, private GitHub repo, first push
+- [x] D1.3 git init, private GitHub repo, first push
 - [ ] D1.4 Invite Dev 2
 - [x] D1.5 Mock detector following the contract
 - [x] D1.6 config.yaml with grading assumptions
