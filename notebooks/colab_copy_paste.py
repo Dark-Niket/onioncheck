@@ -28,23 +28,45 @@ assert zip_files, "No .zip file uploaded!"
 !ls -la /content/dataset
 
 
-# --- CELL 3: Create / verify data.yaml ---
-# Adjust paths below only if your zip puts train/val/test in a subfolder.
-data_yaml = """
-path: /content/dataset
-train: images/train
-val: images/val
-test: images/test
-names:
-  0: healthy
-  1: rotten
-  2: sprouted
-  3: damaged
-  4: coin
-""".strip()
+# --- CELL 3: Auto-detect folder layout & write/fix data.yaml ---
+from pathlib import Path
+import yaml
+
+root = Path("/content/dataset")
+# Find where train/images or images/train actually lives
+train_candidates = list(root.rglob("train/images")) + list(root.rglob("images/train"))
+assert train_candidates, f"Could not find train images under {root}. Run !find /content/dataset -maxdepth 3"
+
+train_dir = train_candidates[0]
+# Determine base dataset root and val/test paths
+if train_dir.name == "images":  # Roboflow layout: <base>/train/images, <base>/valid/images
+    base_dir = train_dir.parent.parent
+    val_dir = base_dir / ("valid/images" if (base_dir / "valid/images").exists() else "val/images")
+    test_dir = base_dir / "test/images"
+else:  # Standard YOLO layout: <base>/images/train, <base>/images/val
+    base_dir = train_dir.parent.parent
+    val_dir = base_dir / "images/val"
+    test_dir = base_dir / "images/test"
+
+# Keep Roboflow's existing class names if data.yaml already exists
+existing_yaml = base_dir / "data.yaml"
+if existing_yaml.exists():
+    cfg = yaml.safe_load(existing_yaml.read_text()) or {}
+    names = cfg.get("names", {0: "healthy", 1: "rotten", 2: "sprouted", 3: "damaged", 4: "coin"})
+else:
+    names = {0: "healthy", 1: "rotten", 2: "sprouted", 3: "damaged", 4: "coin"}
+
+fixed_cfg = {
+    "path": str(base_dir),
+    "train": str(train_dir.relative_to(base_dir)),
+    "val": str(val_dir.relative_to(base_dir)) if val_dir.exists() else str(train_dir.relative_to(base_dir)),
+    "names": names,
+}
+if test_dir.exists():
+    fixed_cfg["test"] = str(test_dir.relative_to(base_dir))
 
 with open("/content/dataset/data.yaml", "w") as f:
-    f.write(data_yaml)
+    yaml.safe_dump(fixed_cfg, f, sort_keys=False)
 
 print(open("/content/dataset/data.yaml").read())
 
