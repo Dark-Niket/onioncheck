@@ -1,0 +1,6 @@
+from pathlib import Path
+from google.colab import files
+
+best_pt = sorted(Path("/content/runs").rglob("weights/best.pt"))[-1]
+print("Downloading:", best_pt)
+files.download(str(best_pt))

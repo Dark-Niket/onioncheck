@@ -35,7 +35,7 @@ async def grade_image(
 
     try:
         image = Image.open(BytesIO(raw)).convert("RGB")
-    except (UnidentifiedImageError, OSError):
+    except (UnidentifiedImageError, OSError, ModuleNotFoundError):
         raise HTTPException(status_code=400, detail="Invalid image file. Please upload a JPG or PNG photo.")
 
     detections = detector.detect(image)

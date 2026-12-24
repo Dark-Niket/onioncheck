@@ -12,9 +12,9 @@
 - [x] D1.9 Tests for grading, including zero onions
 - [x] D1.10 Script to validate the labelled dataset
 - [x] D1.11 Colab training notebook (YOLOv8n)
-- [ ] D1.12 HUMAN: collect, label, train, download best.pt
-- [ ] D1.13 Real detector with best.pt
-- [ ] D1.14 Evaluate on test set, write real numbers to docs/RESULTS.md
+- [x] D1.12 HUMAN: collect, label, train, download best.pt
+- [x] D1.13 Real detector with best.pt
+- [x] D1.14 Evaluate on test set, write real numbers to docs/RESULTS.md
 - [ ] D1.15 PR, merge, push
 
 ## Dev 2

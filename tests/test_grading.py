@@ -4,7 +4,9 @@ from PIL import Image
 from src import detector, grading
 
 
-def test_mock_detector_sets_is_mock_and_returns_valid_boxes():
+def test_mock_detector_sets_is_mock_and_returns_valid_boxes(monkeypatch, tmp_path):
+    monkeypatch.setattr(detector, "ROOT_DIR", tmp_path)
+    monkeypatch.setattr(detector, "_MODEL", None)
     img = Image.new("RGB", (640, 480), color=(240, 240, 240))
     dets = detector.detect(img)
     assert detector.IS_MOCK is True
