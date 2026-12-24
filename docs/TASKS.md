@@ -18,16 +18,16 @@
 - [ ] D1.15 PR, merge, push
 
 ## Dev 2
-- [ ] D2.1 Clone, virtual environment, install
-- [ ] D2.2 FastAPI backend (src/api.py) + Dockerfile for Hugging Face Spaces
+- [x] D2.1 Clone, virtual environment, install
+- [x] D2.2 FastAPI backend (src/api.py) + Dockerfile for Hugging Face Spaces
 - [ ] D2.3 Flutter app shell with image upload and camera input
 - [ ] D2.4 Draw boxes and reasons on annotated image
 - [ ] D2.5 Summary numbers, table, and lot number input
-- [ ] D2.6 report.py PDF
+- [x] D2.6 report.py PDF
 - [ ] D2.7 PDF download / share button in Flutter
 - [ ] D2.8 Errors: bad file, no onions, demo mode warning
 - [ ] D2.9 Limits note and "turn onions" second photo (stretch)
-- [ ] D2.10 Report and API tests
+- [x] D2.10 Report and API tests
 - [ ] D2.11 README run steps and docs/DEMO.md (3-minute script)
 - [ ] D2.12 PR, merge, push
 
