@@ -1,0 +1,27 @@
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets & env
+.env
+.env.*
+
+# Datasets & training outputs
+data/
+runs/
+*.pt
+!models/best.pt
+
+# Flutter / Dart build artifacts
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/linux/flutter/ephemeral/
+app/android/.gradle/
+app/android/local.properties
+app/ios/Pods/
