@@ -5,11 +5,11 @@
 - [x] D1.2 Folder skeleton, .gitignore, requirements.txt
 - [ ] D1.3 git init, private GitHub repo, first push
 - [ ] D1.4 Invite Dev 2
-- [ ] D1.5 Mock detector following the contract
-- [ ] D1.6 config.yaml with grading assumptions
-- [ ] D1.7 grading.py: counts and percentages
-- [ ] D1.8 grading.py: coin-based size (stretch)
-- [ ] D1.9 Tests for grading, including zero onions
+- [x] D1.5 Mock detector following the contract
+- [x] D1.6 config.yaml with grading assumptions
+- [x] D1.7 grading.py: counts and percentages
+- [x] D1.8 grading.py: coin-based size (stretch)
+- [x] D1.9 Tests for grading, including zero onions
 - [ ] D1.10 Script to validate the labelled dataset
 - [ ] D1.11 Colab training notebook (YOLOv8n)
 - [ ] D1.12 HUMAN: collect, label, train, download best.pt
